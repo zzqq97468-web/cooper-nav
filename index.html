@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cooper AI Navigator</title>
+    <meta
+      name="description"
+      content="Cooper 的 AI、论文、模型、Agent 与技术资讯导航站。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">COOPER NAVIGATION HUB</p>
+          <h1>把常用 AI 网址，整理成真正好用的导航站。</h1>
+          <p class="hero__desc">
+            按用途分组，带推荐清单、站点图标、关键词搜索和快速跳转。后续只要改一个数据文件，就能持续扩充。
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#featured">先看 10 个精选</a>
+            <a class="button button--ghost" href="#categories">浏览全部分组</a>
+          </div>
+        </div>
+        <aside class="hero__panel">
+          <div class="hero__stat">
+            <span class="hero__stat-label">收录站点</span>
+            <strong id="total-sites">0</strong>
+          </div>
+          <div class="hero__stat">
+            <span class="hero__stat-label">精选推荐</span>
+            <strong id="featured-count">0</strong>
+          </div>
+          <div class="hero__stat">
+            <span class="hero__stat-label">内容分组</span>
+            <strong id="category-count">0</strong>
+          </div>
+          <p class="hero__hint">建议加入 Chrome 书签栏，跨设备同步使用。</p>
+        </aside>
+      </header>
+
+      <section class="toolbar">
+        <label class="search">
+          <span class="search__icon">⌕</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="搜索站点、分类、标签，例如：论文 / Agent / 本地模型"
+          />
+        </label>
+        <div id="filter-chips" class="chips" aria-label="分类筛选"></div>
+      </section>
+
+      <main>
+        <section id="featured" class="section">
+          <div class="section__head">
+            <div>
+              <p class="section__eyebrow">HANDPICKED</p>
+              <h2>我最建议你收藏的 10 个</h2>
+            </div>
+            <p class="section__summary">适合高频打开，覆盖论文、工程趋势、本地模型和技术资讯。</p>
+          </div>
+          <div id="featured-grid" class="featured-grid"></div>
+        </section>
+
+        <section id="categories" class="section">
+          <div class="section__head">
+            <div>
+              <p class="section__eyebrow">ALL CATEGORIES</p>
+              <h2>按用途分组浏览</h2>
+            </div>
+            <p class="section__summary">点击卡片直接新开标签页访问，保留当前导航页。</p>
+          </div>
+          <div id="categories-grid" class="categories-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="site-card-template">
+      <article class="site-card">
+        <a class="site-card__link" target="_blank" rel="noreferrer noopener">
+          <div class="site-card__top">
+            <img class="site-card__icon" alt="" loading="lazy" />
+            <div class="site-card__title-wrap">
+              <h3 class="site-card__title"></h3>
+              <p class="site-card__domain"></p>
+            </div>
+            <span class="site-card__badge"></span>
+          </div>
+          <p class="site-card__desc"></p>
+          <div class="site-card__tags"></div>
+        </a>
+      </article>
+    </template>
+
+    <template id="category-template">
+      <section class="category-panel">
+        <div class="category-panel__head">
+          <div>
+            <p class="category-panel__eyebrow"></p>
+            <h3 class="category-panel__title"></h3>
+          </div>
+          <span class="category-panel__count"></span>
+        </div>
+        <p class="category-panel__desc"></p>
+        <div class="category-panel__list"></div>
+      </section>
+    </template>
+
+    <script src="./sites.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
