@@ -24,7 +24,12 @@ function getDomain(url) {
 }
 
 function getFavicon(url) {
-  return `https://www.google.com/s2/favicons?sz=64&domain_url=${encodeURIComponent(url)}`;
+  try {
+    const hostname = new URL(url).hostname;
+    return `https://icons.duckduckgo.com/ip3/${hostname}.ico`;
+  } catch {
+    return "";
+  }
 }
 
 function getFallbackIcon(name) {
@@ -211,7 +216,7 @@ function renderCategories(filteredSites) {
 
     eyebrow.textContent = category.eyebrow;
     title.textContent = category.title;
-    count.textContent = `${sites.length} Sites`;
+    count.textContent = `${sites.length}`;
     description.textContent = category.description;
 
     sites.forEach((site) => {

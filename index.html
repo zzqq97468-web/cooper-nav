@@ -18,33 +18,28 @@
   </head>
   <body>
     <div class="page-shell">
-      <header class="hero">
-        <div class="hero__copy">
-          <p class="eyebrow">COOPER NAVIGATION HUB</p>
-          <h1>把常用 AI 网址，整理成真正好用的导航站。</h1>
-          <p class="hero__desc">
-            按用途分组，带推荐清单、站点图标、关键词搜索和快速跳转。后续只要改一个数据文件，就能持续扩充。
-          </p>
-          <div class="hero__actions">
-            <a class="button button--primary" href="#featured">先看 10 个精选</a>
-            <a class="button button--ghost" href="#categories">浏览全部分组</a>
+      <header class="topbar">
+        <div class="topbar__brand">
+          <p class="topbar__eyebrow">COOPER NAV</p>
+          <div class="topbar__title-row">
+            <h1>AI Navigation</h1>
+            <span class="topbar__status">Live</span>
           </div>
         </div>
-        <aside class="hero__panel">
-          <div class="hero__stat">
-            <span class="hero__stat-label">收录站点</span>
+        <div class="topbar__stats">
+          <div class="topbar__stat">
+            <span>Sites</span>
             <strong id="total-sites">0</strong>
           </div>
-          <div class="hero__stat">
-            <span class="hero__stat-label">精选推荐</span>
+          <div class="topbar__stat">
+            <span>Featured</span>
             <strong id="featured-count">0</strong>
           </div>
-          <div class="hero__stat">
-            <span class="hero__stat-label">内容分组</span>
+          <div class="topbar__stat">
+            <span>Groups</span>
             <strong id="category-count">0</strong>
           </div>
-          <p class="hero__hint">建议加入 Chrome 书签栏，跨设备同步使用。</p>
-        </aside>
+        </div>
       </header>
 
       <section class="toolbar">
@@ -53,7 +48,7 @@
           <input
             id="search-input"
             type="search"
-            placeholder="搜索站点、分类、标签，例如：论文 / Agent / 本地模型"
+            placeholder="搜索站点、分类或标签"
           />
         </label>
         <div id="filter-chips" class="chips" aria-label="分类筛选"></div>
@@ -63,10 +58,10 @@
         <section id="featured" class="section">
           <div class="section__head">
             <div>
-              <p class="section__eyebrow">HANDPICKED</p>
-              <h2>我最建议你收藏的 10 个</h2>
+              <p class="section__eyebrow">QUICK ACCESS</p>
+              <h2>精选入口</h2>
             </div>
-            <p class="section__summary">适合高频打开，覆盖论文、工程趋势、本地模型和技术资讯。</p>
+            <p class="section__summary">高频访问的快捷入口。</p>
           </div>
           <div id="featured-grid" class="featured-grid"></div>
         </section>
@@ -74,10 +69,10 @@
         <section id="categories" class="section">
           <div class="section__head">
             <div>
-              <p class="section__eyebrow">ALL CATEGORIES</p>
-              <h2>按用途分组浏览</h2>
+              <p class="section__eyebrow">LIBRARY</p>
+              <h2>全部分类</h2>
             </div>
-            <p class="section__summary">点击卡片直接新开标签页访问，保留当前导航页。</p>
+            <p class="section__summary">保持当前页面不动，外链默认新标签打开。</p>
           </div>
           <div id="categories-grid" class="categories-grid"></div>
         </section>
