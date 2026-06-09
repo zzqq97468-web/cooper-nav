@@ -74,6 +74,10 @@ function flattenSites() {
   );
 }
 
+function getCurrentCategory() {
+  return data.categories.find((category) => category.id === state.category) || null;
+}
+
 function filterSites() {
   const allSites = flattenSites();
   const query = normalize(state.query);
@@ -109,7 +113,7 @@ function createTag(text) {
   return tag;
 }
 
-function createSiteCard(site) {
+function createSiteCard(site, isFeatured = site.featured) {
   const fragment = cardTemplate.content.cloneNode(true);
   const link = fragment.querySelector(".site-card__link");
   const icon = fragment.querySelector(".site-card__icon");
@@ -128,8 +132,8 @@ function createSiteCard(site) {
   title.textContent = site.name;
   domain.textContent = getDomain(site.url);
   description.textContent = site.description;
-  badge.textContent = site.featured ? "精选" : "直达";
-  badge.classList.toggle("is-featured", site.featured);
+  badge.textContent = isFeatured ? "精选" : "直达";
+  badge.classList.toggle("is-featured", isFeatured);
 
   (site.tags || []).slice(0, 4).forEach((tagText) => {
     tags.appendChild(createTag(tagText));
@@ -143,7 +147,7 @@ function renderChips() {
     { id: "all", title: "全部" },
     ...data.categories.map((category) => ({
       id: category.id,
-      title: category.title
+      title: category.navTitle || category.title
     }))
   ];
 
@@ -163,11 +167,27 @@ function renderChips() {
   });
 }
 
-function renderFeatured(filteredSites) {
-  const featuredSet = new Set(data.featured);
+function getFeaturedSites(filteredSites) {
+  const currentCategory = getCurrentCategory();
+  const preferredUrls =
+    currentCategory?.featured ||
+    (state.category === "all" ? data.featured : []);
+  const preferredSet = new Set(preferredUrls);
+
   const featuredSites = filteredSites
-    .filter((site) => featuredSet.has(site.url))
-    .sort((a, b) => data.featured.indexOf(a.url) - data.featured.indexOf(b.url));
+    .filter((site) => preferredSet.has(site.url))
+    .sort((a, b) => preferredUrls.indexOf(a.url) - preferredUrls.indexOf(b.url));
+
+  if (featuredSites.length) {
+    return featuredSites;
+  }
+
+  const fallbackLimit = state.category === "all" ? 8 : 4;
+  return filteredSites.slice(0, fallbackLimit);
+}
+
+function renderFeatured(filteredSites) {
+  const featuredSites = getFeaturedSites(filteredSites);
 
   featuredGrid.innerHTML = "";
 
@@ -176,19 +196,25 @@ function renderFeatured(filteredSites) {
     empty.className = "empty-state";
     empty.textContent = "当前筛选下没有匹配到精选站点。";
     featuredGrid.appendChild(empty);
-    return;
+    return new Set();
   }
 
   featuredSites.forEach((site) => {
-    featuredGrid.appendChild(createSiteCard(site));
+    featuredGrid.appendChild(createSiteCard(site, true));
   });
+
+  return new Set(featuredSites.map((site) => site.url));
 }
 
-function renderCategories(filteredSites) {
+function renderCategories(filteredSites, featuredUrls) {
   categoriesGrid.innerHTML = "";
 
   const byCategory = new Map();
   filteredSites.forEach((site) => {
+    if (featuredUrls.has(site.url)) {
+      return;
+    }
+
     if (!byCategory.has(site.categoryId)) {
       byCategory.set(site.categoryId, []);
     }
@@ -220,10 +246,10 @@ function renderCategories(filteredSites) {
     eyebrow.textContent = category.eyebrow;
     title.textContent = category.title;
     count.textContent = `${sites.length}`;
-    description.textContent = category.description;
+    description.textContent = category.description || "";
 
     sites.forEach((site) => {
-      list.appendChild(createSiteCard(site));
+      list.appendChild(createSiteCard(site, false));
     });
 
     categoriesGrid.appendChild(fragment);
@@ -241,8 +267,8 @@ function render() {
   const filteredSites = filterSites();
   renderStats();
   renderChips();
-  renderFeatured(filteredSites);
-  renderCategories(filteredSites);
+  const featuredUrls = renderFeatured(filteredSites);
+  renderCategories(filteredSites, featuredUrls);
 }
 
 searchInput.addEventListener("input", (event) => {

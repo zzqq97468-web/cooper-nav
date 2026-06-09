@@ -6,21 +6,28 @@ window.NAV_DATA = {
     "https://claude.ai",
     "https://gemini.google.com",
     "https://www.perplexity.ai",
-    "https://grok.com",
     "https://chat.qwen.ai",
     "https://chat.deepseek.com",
     "https://www.kimi.com",
-    "https://cursor.com",
-    "https://docs.anthropic.com/en/docs/claude-code",
-    "https://openai.com/codex/",
-    "https://github.com/features/copilot"
+    "https://cursor.com"
   ],
   categories: [
     {
       id: "top-models-tools",
       eyebrow: "Top Models / AI Tools",
+      navTitle: "主流模型",
       title: "主流大模型 / AI 工具",
-      description: "把现在最常用的模型入口和开发工具放在最上面，方便日常直接用。",
+      description: "",
+      featured: [
+        "https://chatgpt.com",
+        "https://claude.ai",
+        "https://gemini.google.com",
+        "https://www.perplexity.ai",
+        "https://chat.qwen.ai",
+        "https://chat.deepseek.com",
+        "https://www.kimi.com",
+        "https://cursor.com"
+      ],
       sites: [
         {
           name: "ChatGPT",
@@ -123,8 +130,15 @@ window.NAV_DATA = {
     {
       id: "papers-models",
       eyebrow: "Research / Trends",
+      navTitle: "论文模型",
       title: "AI 前沿 / 论文 / 模型",
-      description: "追踪研究进展、热门论文、模型生态和开源代码趋势。",
+      description: "",
+      featured: [
+        "https://huggingface.co/papers/trending",
+        "https://paperswithcode.com",
+        "https://arxiv.org/list/cs.AI/recent",
+        "https://github.com/trending"
+      ],
       sites: [
         {
           name: "Hugging Face Papers",
@@ -191,8 +205,15 @@ window.NAV_DATA = {
     {
       id: "local-models",
       eyebrow: "Open Models / Local AI",
+      navTitle: "本地开源",
       title: "本地大模型 / 开源模型",
-      description: "围绕本地推理、模型下载、部署工具和中文社区资源。",
+      description: "",
+      featured: [
+        "https://ollama.com",
+        "https://lmstudio.ai",
+        "https://openwebui.com",
+        "https://www.modelscope.cn"
+      ],
       sites: [
         {
           name: "Reddit LocalLLaMA",
@@ -259,8 +280,15 @@ window.NAV_DATA = {
     {
       id: "agents",
       eyebrow: "Agents / Build Tools",
+      navTitle: "Agents",
       title: "Agent / Coding Agent / GUI Agent",
-      description: "覆盖 Agent 框架、工作流平台、GUI Agent 和知识库工具。",
+      description: "",
+      featured: [
+        "https://github.com/bytedance/ui-tars-desktop",
+        "https://github.com/All-Hands-AI/OpenHands",
+        "https://github.com/langgenius/dify",
+        "https://www.coze.com"
+      ],
       sites: [
         {
           name: "DeepSeek",
@@ -351,8 +379,15 @@ window.NAV_DATA = {
     {
       id: "cn-news",
       eyebrow: "CN Media / Community",
+      navTitle: "国内资讯",
       title: "国内 AI 资讯 / 社区",
-      description: "中文世界高频 AI 资讯、观察与讨论入口。",
+      description: "",
+      featured: [
+        "https://www.jiqizhixin.com",
+        "https://www.qbitai.com",
+        "https://www.aixinzhijie.com",
+        "https://36kr.com/information/AI"
+      ],
       sites: [
         {
           name: "机器之心",
@@ -407,8 +442,15 @@ window.NAV_DATA = {
     {
       id: "systems-security",
       eyebrow: "Infra / Systems / Security",
+      navTitle: "系统安全",
       title: "计算机技术 / 安全 / 系统",
-      description: "补齐系统、数据库、开源工程和安全方向的长期输入。",
+      description: "",
+      featured: [
+        "https://news.ycombinator.com",
+        "https://thehackernews.com",
+        "https://www.phoronix.com",
+        "https://www.infoq.com"
+      ],
       sites: [
         {
           name: "Hacker News",
