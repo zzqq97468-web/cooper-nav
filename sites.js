@@ -2,18 +2,124 @@ window.NAV_DATA = {
   title: "Cooper AI Navigator",
   subtitle: "Cooper 的 AI 资源导航站",
   featured: [
-    "https://huggingface.co/papers/trending",
-    "https://github.com/trending",
-    "https://www.reddit.com/r/LocalLLaMA/",
-    "https://paperswithcode.com",
-    "https://arxiv.org/list/cs.AI/recent",
-    "https://www.modelscope.cn",
-    "https://github.com/bytedance/ui-tars-desktop",
-    "https://github.com/vllm-project/vllm",
-    "https://www.jiqizhixin.com",
-    "https://news.ycombinator.com"
+    "https://chatgpt.com",
+    "https://claude.ai",
+    "https://gemini.google.com",
+    "https://www.perplexity.ai",
+    "https://grok.com",
+    "https://chat.qwen.ai",
+    "https://chat.deepseek.com",
+    "https://www.kimi.com",
+    "https://cursor.com",
+    "https://docs.anthropic.com/en/docs/claude-code",
+    "https://openai.com/codex/",
+    "https://github.com/features/copilot"
   ],
   categories: [
+    {
+      id: "top-models-tools",
+      eyebrow: "Top Models / AI Tools",
+      title: "主流大模型 / AI 工具",
+      description: "把现在最常用的模型入口和开发工具放在最上面，方便日常直接用。",
+      sites: [
+        {
+          name: "ChatGPT",
+          url: "https://chatgpt.com",
+          description: "OpenAI 的通用入口，日常问答、写作、分析和多模态都高频。",
+          tags: ["热门", "国外", "对话"]
+        },
+        {
+          name: "Claude",
+          url: "https://claude.ai",
+          description: "Anthropic 的对话入口，长文理解和代码协作都很常用。",
+          tags: ["热门", "国外", "写作"]
+        },
+        {
+          name: "Gemini",
+          url: "https://gemini.google.com",
+          description: "Google 的 AI 助手入口，适合搜索、办公和生态联动。",
+          tags: ["热门", "国外", "Google"]
+        },
+        {
+          name: "Perplexity",
+          url: "https://www.perplexity.ai",
+          description: "AI 搜索与研究型入口，查资料和追踪信息很顺手。",
+          tags: ["热门", "搜索", "研究"]
+        },
+        {
+          name: "Grok",
+          url: "https://grok.com",
+          description: "xAI 的助手入口，适合结合实时网络信息快速追踪。",
+          tags: ["国外", "实时", "助手"]
+        },
+        {
+          name: "Qwen Chat",
+          url: "https://chat.qwen.ai",
+          description: "通义千问官方入口，国内外都很常见，模型生态也很活跃。",
+          tags: ["热门", "国内", "通义千问"]
+        },
+        {
+          name: "DeepSeek Chat",
+          url: "https://chat.deepseek.com",
+          description: "DeepSeek 直接对话入口，代码和推理场景都很高频。",
+          tags: ["热门", "国内", "推理"]
+        },
+        {
+          name: "Kimi",
+          url: "https://www.kimi.com",
+          description: "月之暗面的 Kimi，长上下文、搜索和 Agent 场景都常见。",
+          tags: ["热门", "国内", "长上下文"]
+        },
+        {
+          name: "MiniMax",
+          url: "https://www.minimax.io",
+          description: "MiniMax 官方入口，语音、多模态和 Agent 产品都值得关注。",
+          tags: ["国内", "多模态", "Agent"]
+        },
+        {
+          name: "Mistral Le Chat",
+          url: "https://chat.mistral.ai",
+          description: "Mistral 的对话入口，欧洲系模型里很值得保留一个位置。",
+          tags: ["国外", "模型", "聊天"]
+        },
+        {
+          name: "Cursor",
+          url: "https://cursor.com",
+          description: "当前最常见的 AI 编辑器之一，适合高频编码协作。",
+          tags: ["热门", "Coding", "编辑器"]
+        },
+        {
+          name: "Claude Code Docs",
+          url: "https://docs.anthropic.com/en/docs/claude-code",
+          description: "Claude Code 官方文档入口。",
+          tags: ["Coding", "文档", "Anthropic"]
+        },
+        {
+          name: "OpenAI Codex",
+          url: "https://openai.com/codex/",
+          description: "OpenAI Codex 官方产品页。",
+          tags: ["Coding", "OpenAI", "Agent"]
+        },
+        {
+          name: "GitHub Copilot",
+          url: "https://github.com/features/copilot",
+          description: "GitHub Copilot 官方入口，IDE 集成非常普及。",
+          tags: ["Coding", "GitHub", "IDE"]
+        },
+        {
+          name: "Windsurf",
+          url: "https://windsurf.com",
+          description: "另一类很流行的 AI 编程产品入口，适合并排对比。",
+          tags: ["Coding", "编辑器", "Agent"]
+        },
+        {
+          name: "Manus",
+          url: "https://manus.im",
+          description: "Agent 产品里讨论度很高的入口之一。",
+          tags: ["Agent", "热门", "产品"]
+        }
+      ]
+    },
     {
       id: "papers-models",
       eyebrow: "Research / Trends",
@@ -154,13 +260,13 @@ window.NAV_DATA = {
       id: "agents",
       eyebrow: "Agents / Build Tools",
       title: "Agent / Coding Agent / GUI Agent",
-      description: "覆盖模型服务、Agent 框架、Coding Agent 与可视化编排工具。",
+      description: "覆盖 Agent 框架、工作流平台、GUI Agent 和知识库工具。",
       sites: [
         {
           name: "DeepSeek",
           url: "https://www.deepseek.com",
-          description: "模型与产品入口，适合快速查看能力更新。",
-          tags: ["模型服务", "产品", "国内"]
+          description: "DeepSeek 产品官网，适合查看模型和产品能力更新。",
+          tags: ["产品", "模型服务", "国内"]
         },
         {
           name: "DeepSeek API Docs",
@@ -239,30 +345,6 @@ window.NAV_DATA = {
           url: "https://github.com/labring/FastGPT",
           description: "知识库问答和工作流平台，中文场景常见。",
           tags: ["知识库", "中文", "平台"]
-        },
-        {
-          name: "Claude Code Docs",
-          url: "https://docs.anthropic.com/en/docs/claude-code",
-          description: "Claude Code 官方文档入口。",
-          tags: ["文档", "Coding Agent", "Anthropic"]
-        },
-        {
-          name: "OpenAI Codex",
-          url: "https://openai.com/codex/",
-          description: "OpenAI Codex 官方介绍页。",
-          tags: ["官方", "Coding Agent", "OpenAI"]
-        },
-        {
-          name: "GitHub Copilot",
-          url: "https://github.com/features/copilot",
-          description: "GitHub Copilot 官方产品页。",
-          tags: ["编码助手", "GitHub", "IDE"]
-        },
-        {
-          name: "Cursor",
-          url: "https://cursor.com",
-          description: "AI 编辑器产品入口。",
-          tags: ["编辑器", "Coding Agent", "产品"]
         }
       ]
     },

@@ -207,6 +207,7 @@ function renderCategories(filteredSites) {
 
   visibleCategories.forEach((category) => {
     const fragment = categoryTemplate.content.cloneNode(true);
+    const panel = fragment.querySelector(".category-panel");
     const eyebrow = fragment.querySelector(".category-panel__eyebrow");
     const title = fragment.querySelector(".category-panel__title");
     const count = fragment.querySelector(".category-panel__count");
@@ -214,6 +215,8 @@ function renderCategories(filteredSites) {
     const list = fragment.querySelector(".category-panel__list");
     const sites = byCategory.get(category.id);
 
+    panel.id = category.id;
+    panel.dataset.category = category.id;
     eyebrow.textContent = category.eyebrow;
     title.textContent = category.title;
     count.textContent = `${sites.length}`;

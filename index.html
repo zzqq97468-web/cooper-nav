@@ -6,7 +6,7 @@
     <title>Cooper AI Navigator</title>
     <meta
       name="description"
-      content="Cooper 的 AI、论文、模型、Agent 与技术资讯导航站。"
+      content="Cooper 的 AI、主流大模型、Agent、论文与技术资讯导航站。"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,67 +14,88 @@
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20260608b" />
+    <link rel="stylesheet" href="./styles.css?v=20260609b" />
   </head>
   <body>
     <div class="page-shell">
-      <header class="topbar">
-        <div class="topbar__brand">
-          <p class="topbar__eyebrow">COOPER NAV</p>
-          <div class="topbar__title-row">
-            <h1>AI Navigation</h1>
-            <span class="topbar__status">Live</span>
+      <aside class="rail">
+        <div class="rail__panel">
+          <div class="rail__brand">
+            <p class="rail__eyebrow">COOPER NAV</p>
+            <h1>AI Navigator</h1>
+            <p class="rail__meta">Models / Tools / Research / Infra</p>
           </div>
-        </div>
-        <div class="topbar__stats">
-          <div class="topbar__stat">
-            <span>Sites</span>
-            <strong id="total-sites">0</strong>
-          </div>
-          <div class="topbar__stat">
-            <span>Featured</span>
-            <strong id="featured-count">0</strong>
-          </div>
-          <div class="topbar__stat">
-            <span>Groups</span>
-            <strong id="category-count">0</strong>
-          </div>
-        </div>
-      </header>
 
-      <section class="toolbar">
-        <label class="search">
-          <span class="search__icon">⌕</span>
-          <input
-            id="search-input"
-            type="search"
-            placeholder="搜索站点、分类或标签"
-          />
-        </label>
-        <div id="filter-chips" class="chips" aria-label="分类筛选"></div>
-      </section>
-
-      <main>
-        <section id="featured" class="section">
-          <div class="section__head">
-            <div>
-              <p class="section__eyebrow">QUICK ACCESS</p>
-              <h2>精选入口</h2>
+          <div class="rail__stats">
+            <div class="rail__stat">
+              <span>Sites</span>
+              <strong id="total-sites">0</strong>
             </div>
-            <p class="section__summary">高频访问的快捷入口。</p>
+            <div class="rail__stat">
+              <span>Popular</span>
+              <strong id="featured-count">0</strong>
+            </div>
+            <div class="rail__stat">
+              <span>Groups</span>
+              <strong id="category-count">0</strong>
+            </div>
+          </div>
+
+          <label class="search">
+            <span class="search__icon">⌕</span>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="搜索站点、模型、分类"
+            />
+          </label>
+
+          <div class="rail__filters">
+            <p class="rail__label">Filters</p>
+            <div id="filter-chips" class="chips" aria-label="分类筛选"></div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="hero">
+          <div class="hero__copy">
+            <p class="hero__eyebrow">TOP STACK</p>
+            <h2>常用 AI 入口</h2>
+            <p class="hero__summary">
+              左边筛选，右边直达。主流模型、常用工具、研究和技术站点都收在这里。
+            </p>
+          </div>
+          <div class="hero__badges">
+            <span>ChatGPT</span>
+            <span>Claude</span>
+            <span>Gemini</span>
+            <span>Qwen</span>
+            <span>DeepSeek</span>
+            <span>Cursor</span>
+          </div>
+        </header>
+
+        <section id="featured" class="panel-section">
+          <div class="panel-section__head">
+            <div>
+              <p class="panel-section__eyebrow">POPULAR</p>
+              <h3>最常用</h3>
+            </div>
+            <p class="panel-section__summary">先放高频入口。</p>
           </div>
           <div id="featured-grid" class="featured-grid"></div>
         </section>
 
-        <section id="categories" class="section">
-          <div class="section__head">
+        <section id="categories" class="panel-section">
+          <div class="panel-section__head">
             <div>
-              <p class="section__eyebrow">LIBRARY</p>
-              <h2>全部分类</h2>
+              <p class="panel-section__eyebrow">LIBRARY</p>
+              <h3>全部分组</h3>
             </div>
-            <p class="section__summary">保持当前页面不动，外链默认新标签打开。</p>
+            <p class="panel-section__summary">后续继续加网址，改数据文件就能扩展。</p>
           </div>
-          <div id="categories-grid" class="categories-grid"></div>
+          <div id="categories-grid" class="categories-stack"></div>
         </section>
       </main>
     </div>
@@ -110,7 +131,7 @@
       </section>
     </template>
 
-    <script src="./sites.js?v=20260608b"></script>
-    <script src="./app.js?v=20260608b"></script>
+    <script src="./sites.js?v=20260609b"></script>
+    <script src="./app.js?v=20260609b"></script>
   </body>
 </html>
